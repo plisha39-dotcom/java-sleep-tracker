@@ -6,7 +6,7 @@ import ru.yandex.practicum.sleeptracker.SleepingSession;
 import java.time.Duration;
 import java.util.List;
 
-public class MaxDurationAnalysis implements SleepAnalysisFunction{
+public class MaxDurationAnalysis implements SleepAnalysisFunction {
     @Override
     public SleepAnalysisResult<?> analyze(List<SleepingSession> sessions) {
         String description = "Максимальная продолжительность сна в минутах";

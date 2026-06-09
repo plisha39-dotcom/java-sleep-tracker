@@ -6,7 +6,7 @@ import ru.yandex.practicum.sleeptracker.SleepingSession;
 import java.time.Duration;
 import java.util.List;
 
-public class AverageDurationAnalysis implements SleepAnalysisFunction{
+public class AverageDurationAnalysis implements SleepAnalysisFunction {
     @Override
     public SleepAnalysisResult<?> analyze(List<SleepingSession> sessions) {
         String description = "Средняя продолжительность сна в минутах";
