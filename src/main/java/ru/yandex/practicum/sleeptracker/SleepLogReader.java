@@ -23,12 +23,11 @@ public class SleepLogReader {
     private SleepingSession parseLine(String line) {
         String[] partsLine = line.split(";");
         if (partsLine.length != 3) {
-            throw new IllegalArgumentException("Некорректный формат строки" + line);
+            throw new IllegalArgumentException("Некорректный формат строки: " + line);
         }
         LocalDateTime startTime = LocalDateTime.parse(partsLine[0].trim(), FORMATTER);
         LocalDateTime endTime = LocalDateTime.parse(partsLine[1].trim(), FORMATTER);
         SleepQuality quality = SleepQuality.valueOf(partsLine[2].trim());
-        SleepingSession session = new SleepingSession(startTime, endTime, quality);
-        return session;
+        return new SleepingSession(startTime, endTime, quality);
     }
 }

@@ -2,9 +2,11 @@ package ru.yandex.practicum.sleeptracker;
 
 import ru.yandex.practicum.sleeptracker.function.AverageDurationAnalysis;
 import ru.yandex.practicum.sleeptracker.function.BadQualitySessionsAnalysis;
+import ru.yandex.practicum.sleeptracker.function.ChronotypeAnalysis;
 import ru.yandex.practicum.sleeptracker.function.MaxDurationAnalysis;
 import ru.yandex.practicum.sleeptracker.function.MinDurationAnalysis;
 import ru.yandex.practicum.sleeptracker.function.SleepAnalysisFunction;
+import ru.yandex.practicum.sleeptracker.function.SleeplessNightsAnalysis;
 import ru.yandex.practicum.sleeptracker.function.TotalSessionsAnalysis;
 
 import java.io.IOException;
@@ -25,7 +27,9 @@ public class SleepTrackerApp {
                 new MinDurationAnalysis(),
                 new MaxDurationAnalysis(),
                 new AverageDurationAnalysis(),
-                new BadQualitySessionsAnalysis());
+                new BadQualitySessionsAnalysis(),
+                new SleeplessNightsAnalysis(),
+                new ChronotypeAnalysis());
         try {
             List<SleepingSession> sessions = reader.readFile(filePath);
             analysisFunctions.forEach(function -> {
