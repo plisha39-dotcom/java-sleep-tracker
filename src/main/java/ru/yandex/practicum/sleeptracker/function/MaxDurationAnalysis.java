@@ -18,6 +18,6 @@ public class MaxDurationAnalysis implements SleepAnalysisFunction {
                         Duration.between(session.getStartTime(), session.getEndTime()).toMinutes())
                 .max()
                 .getAsLong();
-        return new SleepAnalysisResult<Long>(description, maxDuration);
+        return new SleepAnalysisResult<>(description, maxDuration);
     }
 }

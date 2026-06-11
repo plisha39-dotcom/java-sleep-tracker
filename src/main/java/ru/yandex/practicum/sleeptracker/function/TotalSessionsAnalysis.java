@@ -10,7 +10,6 @@ public class TotalSessionsAnalysis implements SleepAnalysisFunction {
     public SleepAnalysisResult<?> analyze(List<SleepingSession> sessions) {
         Integer count = sessions.size();
         String description = "Всего сессий сна";
-        SleepAnalysisResult<Integer> result = new SleepAnalysisResult<>(description, count);
-        return result;
+        return new SleepAnalysisResult<>(description, count);
     }
 }

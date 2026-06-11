@@ -38,6 +38,8 @@ public class SleepTrackerApp {
             });
         } catch (IOException e) {
             System.out.println("Не удалось прочитать файл: " + e.getMessage());
+        } catch (IllegalArgumentException e) {
+            System.out.println("Некорректный формат файла: " + e.getMessage());
         }
     }
 }

@@ -12,7 +12,7 @@ import java.util.stream.Stream;
 public class SleepLogReader {
     private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("dd.MM.yy HH:mm");
 
-    public List<SleepingSession> readFile(Path path) throws IOException {
+    public List<SleepingSession> readFile(Path path) throws IOException, IllegalArgumentException {
         try (Stream<String> lines = Files.lines(path)) {
             return lines
                     .map(this::parseLine)
@@ -20,7 +20,7 @@ public class SleepLogReader {
         }
     }
 
-    private SleepingSession parseLine(String line) {
+    private SleepingSession parseLine(String line) throws IllegalArgumentException {
         String[] partsLine = line.split(";");
         if (partsLine.length != 3) {
             throw new IllegalArgumentException("Некорректный формат строки: " + line);

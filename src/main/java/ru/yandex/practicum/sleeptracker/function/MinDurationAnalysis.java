@@ -18,6 +18,6 @@ public class MinDurationAnalysis implements SleepAnalysisFunction {
                         Duration.between(session.getStartTime(), session.getEndTime()).toMinutes())
                 .min()
                 .getAsLong();
-        return new SleepAnalysisResult<Long>(description, minDuration);
+        return new SleepAnalysisResult<>(description, minDuration);
     }
 }
